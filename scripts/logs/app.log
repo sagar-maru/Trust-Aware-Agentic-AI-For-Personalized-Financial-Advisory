@@ -1,0 +1,69 @@
+2026-04-05 16:46:02 | WARNING  | __main__:<module>:41 | System modules not available: attempted relative import beyond top-level package
+2026-04-05 16:47:08 | WARNING  | __main__:<module>:41 | System modules not available: attempted relative import beyond top-level package
+2026-04-05 17:00:35 | WARNING  | __main__:<module>:41 | System modules not available: attempted relative import beyond top-level package
+2026-04-05 17:02:50 | WARNING  | __main__:<module>:41 | System modules not available: attempted relative import beyond top-level package
+2026-04-05 17:02:50 | INFO     | __main__:train_models:330 | Starting model training...
+2026-04-05 17:02:50 | INFO     | __main__:train_models:336 | Data path: Z:\Master\trust_aware_financial_advisor\data
+2026-04-05 17:02:50 | INFO     | __main__:train_models:337 | Model output path: Z:\Master\trust_aware_financial_advisor\models
+2026-04-05 17:02:50 | INFO     | __main__:load_data_direct:56 | Loaded real dataset from Z:\Master\trust_aware_financial_advisor\data\financial_advisory_clients.csv
+2026-04-05 17:02:50 | INFO     | __main__:load_data_direct:58 | Loaded dataset with 5000 records
+2026-04-05 17:02:51 | INFO     | __main__:preprocess_data_direct:154 | Preprocessed data shape: (5000, 39)
+2026-04-05 17:02:51 | INFO     | __main__:preprocess_data_direct:155 | Target data shape: (5000, 3)
+2026-04-05 17:02:51 | INFO     | __main__:train_models_direct:176 | Training models for risk_tolerance_1_10
+2026-04-05 17:03:14 | INFO     | __main__:train_models_direct:267 | Explanation model saved for risk_tolerance_1_10 (best: gradient_boosting)
+2026-04-05 17:03:14 | INFO     | __main__:train_models_direct:269 | Models saved for risk_tolerance_1_10
+2026-04-05 17:03:14 | INFO     | __main__:train_models_direct:176 | Training models for trust_in_institutions_1_10
+2026-04-05 17:03:36 | INFO     | __main__:train_models_direct:267 | Explanation model saved for trust_in_institutions_1_10 (best: gradient_boosting)
+2026-04-05 17:03:36 | INFO     | __main__:train_models_direct:269 | Models saved for trust_in_institutions_1_10
+2026-04-05 17:03:36 | INFO     | __main__:train_models_direct:176 | Training models for user_satisfaction_1_5
+2026-04-05 17:04:05 | INFO     | __main__:train_models_direct:267 | Explanation model saved for user_satisfaction_1_5 (best: gradient_boosting)
+2026-04-05 17:04:05 | INFO     | __main__:train_models_direct:269 | Models saved for user_satisfaction_1_5
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:296 | Training data saved for explanations: Z:\Master\trust_aware_financial_advisor\models\explanation_training_data.csv
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:309 | Preprocessed data saved for SHAP/LIME: Z:\Master\trust_aware_financial_advisor\models\shap_lime_training_data.pkl
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:311 | Model training completed successfully!
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:314 | Training Results:
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:316 | 
+risk_tolerance_1_10:
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_r2: 0.9456
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_mae: 0.2297
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_rmse: 0.3269
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_r2: 0.9510
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_mae: 0.2185
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_rmse: 0.3102
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_r2: -19370557550152.1094
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_mae: 3124420.5155
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_rmse: 6167636.5869
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_r2: -2152284162328.0588
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_mae: 1041473.5016
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_rmse: 2055878.8576
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:316 | 
+trust_in_institutions_1_10:
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_r2: 0.7558
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_mae: 0.5254
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_rmse: 0.6620
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_r2: 0.7593
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_mae: 0.5167
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_rmse: 0.6572
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_r2: -4486739014.0494
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_mae: 54844.0671
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_rmse: 89739.7900
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_r2: -498526899.4541
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_mae: 18281.3466
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_rmse: 29913.2736
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:316 | 
+user_satisfaction_1_5:
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_r2: 0.4876
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_mae: 0.3049
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   random_forest_rmse: 0.3936
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_r2: 0.5269
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_mae: 0.2927
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   gradient_boosting_rmse: 0.3782
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_r2: -13011609545.5920
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_mae: 38462.0505
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   neural_network_rmse: 62722.7909
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_r2: -1445735492.7916
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_mae: 12820.6913
+2026-04-05 17:04:06 | INFO     | __main__:train_models_direct:318 |   ensemble_rmse: 20907.6049
+2026-04-05 17:04:06 | INFO     | __main__:train_models:346 | 🎉 Training completed successfully!
+2026-04-05 17:04:06 | INFO     | __main__:train_models:347 | Models saved to: Z:\Master\trust_aware_financial_advisor\models
+2026-04-05 17:04:06 | INFO     | __main__:train_models:348 | Results saved to: Z:\Master\trust_aware_financial_advisor\models/training_results.json

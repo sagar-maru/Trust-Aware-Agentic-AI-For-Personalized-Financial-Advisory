@@ -1,0 +1,166 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trust-aware-financial-advisor"
+version = "1.0.0"
+description = "A production-grade AI system for personalized financial advisory services with explainability, uncertainty estimation, risk alignment validation, and iterative reasoning capabilities"
+authors = [
+    {name = "Financial AI Team", email = "team@financial-ai.com"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Operating System :: OS Independent",
+]
+keywords = ["financial advisory", "ai", "machine learning", "explainability", "uncertainty", "risk management", "langgraph"]
+
+dependencies = [
+    "langgraph==0.2.16",
+    "langchain==0.3.7",
+    "langchain-core==0.3.15",
+    "langchain-openai==0.2.8",
+    "openai==1.54.4",
+    "pandas==2.2.3",
+    "numpy==1.26.4",
+    "scikit-learn==1.5.2",
+    "scipy==1.14.1",
+    "shap==0.46.0",
+    "lime==0.2.0.1",
+    "alibi==0.10.0",
+    "pyro==1.9.1",
+    "pymc==5.17.0",
+    "tensorflow==2.17.0",
+    "torch==2.4.1",
+    "torchvision==0.19.1",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+    "plotly==5.24.1",
+    "sqlalchemy==2.0.36",
+    "redis==5.1.1",
+    "joblib==1.4.2",
+    "fastapi==0.115.4",
+    "uvicorn==0.32.0",
+    "pydantic==2.9.2",
+    "python-dotenv==1.0.1",
+    "loguru==0.7.2",
+    "typer==0.12.5",
+    "rich==13.9.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+    "black>=24.10.0",
+    "flake8>=7.1.1",
+    "mypy>=1.13.0",
+    "pre-commit>=4.0.1",
+]
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+
+[project.scripts]
+financial-advisor = "api.main:app"
+train-models = "scripts.train_models:main"
+
+[project.urls]
+Homepage = "https://github.com/financial-ai/trust-aware-financial-advisor"
+Repository = "https://github.com/financial-ai/trust-aware-financial-advisor"
+Documentation = "https://trust-aware-financial-advisor.readthedocs.io/"
+"Bug Reports" = "https://github.com/financial-ai/trust-aware-financial-advisor/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.json", "*.txt"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "setup.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

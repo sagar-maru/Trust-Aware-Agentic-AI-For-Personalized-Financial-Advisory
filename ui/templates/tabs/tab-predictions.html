@@ -1,0 +1,292 @@
+<!-- TAB 2: AI Predictions -->
+<div x-show="activeTab === 'predictions'" x-transition x-cloak class="animate-slide-up">
+    <template x-if="hasPredictions">
+        <div class="space-y-8">
+            <!-- Learning Adjustment Banner -->
+            <div x-show="learningData && learningData.active_patterns && learningData.active_patterns.length > 0" class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <i class="fas fa-sync-alt text-blue-600 mr-3 animate-spin" style="animation-duration: 3s;"></i>
+                    <div>
+                        <div class="font-medium text-blue-900">Predictions Adjusted by Learning System</div>
+                        <div class="text-sm text-blue-700" x-text="learningData && learningData.active_patterns ? `${learningData.active_patterns.length} active pattern${learningData.active_patterns.length > 1 ? 's' : ''} applied to your predictions` : ''"></div>
+                    </div>
+                </div>
+                <button @click="activeTab = 'learning'" class="text-sm text-blue-700 hover:text-blue-900 font-medium">
+                    View Details →
+                </button>
+            </div>
+
+            <!-- Prediction Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Risk Tolerance -->
+                <div class="prediction-card glass-card rounded-xl p-6"
+                     :class="getRiskClass(adjustedPredictions.risk_tolerance)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-sm font-medium text-gray-600">Risk Tolerance</h4>
+                        <i class="fas fa-shield-alt text-2xl" :class="getRiskColor(adjustedPredictions.risk_tolerance)"></i>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <div class="text-4xl font-bold" :class="getRiskColor(adjustedPredictions.risk_tolerance)" x-text="adjustedPredictions.risk_tolerance.toFixed(1)"></div>
+                        <div x-show="adjustedPredictions.risk_tolerance !== predictions.risk_tolerance" class="text-sm">
+                            <span class="text-gray-400 line-through" x-text="predictions.risk_tolerance.toFixed(1)"></span>
+                            <span class="text-gray-500 font-medium" x-text="(adjustedPredictions.risk_tolerance - predictions.risk_tolerance > 0 ? '+' : '') + (adjustedPredictions.risk_tolerance - predictions.risk_tolerance).toFixed(2)"></span>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-500">Scale: 1-10</div>
+                    <div class="mt-3 px-3 py-1 rounded-full text-xs font-medium inline-block"
+                         :class="getRiskBadgeClass(adjustedPredictions.risk_tolerance)"
+                         x-text="getRiskLabel(adjustedPredictions.risk_tolerance)">
+                    </div>
+
+                    <!-- Confidence Interval -->
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="flex justify-between text-xs text-gray-500 mb-1">
+                            <span>Confidence Range</span>
+                            <span x-text="getConfidenceRange(adjustedPredictions.risk_tolerance, uncertainties.risk_tolerance)"></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="h-2 rounded-full"
+                                 :class="getRiskProgressColor(adjustedPredictions.risk_tolerance)"
+                                 :style="`width: ${(1 - uncertainties.risk_tolerance) * 100}%`"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust in Institutions -->
+                <div class="prediction-card glass-card rounded-xl p-6"
+                     :class="getTrustCardClass(adjustedPredictions.trust_in_institutions)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-sm font-medium text-gray-600">Trust in Institutions</h4>
+                        <i class="fas fa-handshake text-2xl" :class="getTrustColor(adjustedPredictions.trust_in_institutions)"></i>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <div class="text-4xl font-bold" :class="getTrustColor(adjustedPredictions.trust_in_institutions)" x-text="adjustedPredictions.trust_in_institutions.toFixed(1)"></div>
+                        <div x-show="adjustedPredictions.trust_in_institutions !== predictions.trust_in_institutions" class="text-sm">
+                            <span class="text-gray-400 line-through" x-text="predictions.trust_in_institutions.toFixed(1)"></span>
+                            <span class="text-gray-500 font-medium" x-text="(adjustedPredictions.trust_in_institutions - predictions.trust_in_institutions > 0 ? '+' : '') + (adjustedPredictions.trust_in_institutions - predictions.trust_in_institutions).toFixed(2)"></span>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-500">Scale: 1-10</div>
+                    <div class="mt-3 px-3 py-1 rounded-full text-xs font-medium inline-block"
+                         :class="getTrustBadgeClass(adjustedPredictions.trust_in_institutions)"
+                         x-text="getTrustLabel(adjustedPredictions.trust_in_institutions)">
+                    </div>
+
+                    <!-- Confidence Interval -->
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="flex justify-between text-xs text-gray-500 mb-1">
+                            <span>Confidence Range</span>
+                            <span x-text="getConfidenceRange(adjustedPredictions.trust_in_institutions, uncertainties.trust_in_institutions)"></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="h-2 rounded-full"
+                                 :class="getTrustProgressColor(adjustedPredictions.trust_in_institutions)"
+                                 :style="`width: ${(1 - uncertainties.trust_in_institutions) * 100}%`"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Satisfaction -->
+                <div class="prediction-card glass-card rounded-xl p-6"
+                     :class="getSatisfactionCardClass(adjustedPredictions.user_satisfaction)">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-sm font-medium text-gray-600">User Satisfaction</h4>
+                        <i class="fas fa-smile text-2xl" :class="getSatisfactionColor(adjustedPredictions.user_satisfaction)"></i>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <div class="text-4xl font-bold" :class="getSatisfactionColor(adjustedPredictions.user_satisfaction)" x-text="adjustedPredictions.user_satisfaction.toFixed(1)"></div>
+                        <div x-show="adjustedPredictions.user_satisfaction !== predictions.user_satisfaction" class="text-sm">
+                            <span class="text-gray-400 line-through" x-text="predictions.user_satisfaction.toFixed(1)"></span>
+                            <span class="text-gray-500 font-medium" x-text="(adjustedPredictions.user_satisfaction - predictions.user_satisfaction > 0 ? '+' : '') + (adjustedPredictions.user_satisfaction - predictions.user_satisfaction).toFixed(2)"></span>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-500">Scale: 1-5</div>
+                    <div class="mt-3 px-3 py-1 rounded-full text-xs font-medium inline-block"
+                         :class="getSatisfactionBadgeClass(adjustedPredictions.user_satisfaction)"
+                         x-text="getSatisfactionLabel(adjustedPredictions.user_satisfaction)">
+                    </div>
+
+                    <!-- Confidence Interval -->
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="flex justify-between text-xs text-gray-500 mb-1">
+                            <span>Confidence Range</span>
+                            <span x-text="getConfidenceRange(adjustedPredictions.user_satisfaction, uncertainties.user_satisfaction)"></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="h-2 rounded-full"
+                                 :class="getSatisfactionProgressColor(adjustedPredictions.user_satisfaction)"
+                                 :style="`width: ${(1 - uncertainties.user_satisfaction) * 100}%`"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Explanation -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                    <i class="fas fa-robot text-blue-600 mr-2"></i>
+                    AI-Powered Analysis
+                </h3>
+
+                <!-- Loading State -->
+                <div x-show="loadingStates.aiRecommendations" class="py-8 text-center">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 text-blue-700">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Enhancing analysis with AI...
+                    </div>
+                </div>
+
+                <!-- Content - shown only when loaded -->
+                <div x-show="!loadingStates.aiRecommendations" class="prose max-w-none">
+                    <div class="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
+                        <h4 class="font-medium text-blue-900 mb-2">Risk Assessment Explanation</h4>
+                        <p class="text-blue-800" x-text="aiExplanation.risk"></p>
+                    </div>
+
+                    <div class="mt-4 bg-yellow-50 rounded-lg p-4 border-l-4 border-yellow-500">
+                        <h4 class="font-medium text-yellow-900 mb-2">Trust & Uncertainty Analysis</h4>
+                        <p class="text-yellow-800" x-text="aiExplanation.uncertainty"></p>
+                    </div>
+
+                    <div class="mt-4 bg-green-50 rounded-lg p-4 border-l-4 border-green-500">
+                        <h4 class="font-medium text-green-900 mb-2">Personalized Recommendations</h4>
+                        <p class="text-green-800" x-text="aiExplanation.recommendations"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">AI Recommendations</h3>
+                    <!-- OpenAI Badge - shown only when LLM generated the recommendations -->
+                    <span x-show="recommendationsSource === 'openai'" 
+                          class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">
+                        <i class="fas fa-robot mr-1.5"></i>
+                        OpenAI
+                    </span>
+                </div>
+
+                <!-- Loading State -->
+                <div x-show="loadingStates.aiRecommendations" class="py-8 text-center">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-purple-50 text-purple-700">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-purple-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Generating AI recommendations...
+                    </div>
+                </div>
+
+                <!-- Content - shown only when loaded -->
+                <div x-show="!loadingStates.aiRecommendations" class="space-y-4">
+                    <template x-for="(rec, index) in recommendations" :key="index">
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <span class="text-blue-600 font-semibold text-sm" x-text="index + 1"></span>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <h4 class="font-medium text-gray-900" x-text="rec.title"></h4>
+                                        <span x-show="rec.category"
+                                              class="px-2 py-0.5 rounded text-xs font-medium capitalize"
+                                              :class="{
+                                                  'bg-blue-100 text-blue-800': rec.category === 'equities',
+                                                  'bg-green-100 text-green-800': rec.category === 'fixed_income',
+                                                  'bg-yellow-100 text-yellow-800': rec.category === 'cash_equivalents',
+                                                  'bg-purple-100 text-purple-800': rec.category === 'retirement',
+                                                  'bg-orange-100 text-orange-800': rec.category === 'alternative',
+                                                  'bg-pink-100 text-pink-800': rec.category === 'education',
+                                                  'bg-gray-100 text-gray-800': rec.category === 'debt_management'
+                                              }"
+                                              x-text="rec.category ? rec.category.replace('_', ' ') : ''"></span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mt-1" x-text="rec.rationale || rec.description"></p>
+
+                                    <!-- Asset Classes -->
+                                    <div x-show="rec.asset_classes && rec.asset_classes.length > 0" class="mt-2 flex flex-wrap gap-1">
+                                        <template x-for="asset in rec.asset_classes" :key="asset">
+                                            <span class="px-2 py-1 bg-indigo-50 text-indigo-700 rounded text-xs font-medium"
+                                                  x-text="asset"></span>
+                                        </template>
+                                    </div>
+
+                                    <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
+                                        <div class="bg-white p-2 rounded border">
+                                            <span class="text-gray-500">Allocation:</span>
+                                            <span class="text-gray-800 font-medium" x-text="rec.asset_allocation"></span>
+                                        </div>
+                                        <div class="bg-white p-2 rounded border">
+                                            <span class="text-gray-500">Risk Level:</span>
+                                            <span class="font-medium"
+                                                  :class="{
+                                                      'text-green-600': rec.risk_level === 'Conservative',
+                                                      'text-yellow-600': rec.risk_level === 'Moderate',
+                                                      'text-red-600': rec.risk_level === 'Aggressive'
+                                                  }"
+                                                  x-text="rec.risk_level"></span>
+                                        </div>
+                                        <div class="bg-white p-2 rounded border">
+                                            <span class="text-gray-500">Expected Return:</span>
+                                            <span class="text-gray-800 font-medium" x-text="rec.expected_return"></span>
+                                        </div>
+                                        <div class="bg-white p-2 rounded border">
+                                            <span class="text-gray-500">Time Horizon:</span>
+                                            <span class="text-gray-800 font-medium" x-text="formData.time_horizon_years + ' years'"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-2 text-xs text-gray-500" x-show="rec.ethical_considerations">
+                                        <i class="fas fa-leaf text-green-500 mr-1"></i>
+                                        <span x-text="rec.ethical_considerations"></span>
+                                    </div>
+                                    
+                                    <!-- Feedback Buttons -->
+                                    <div class="mt-4 pt-3 border-t border-gray-200">
+                                        <div class="text-xs text-gray-500 mb-2">How would you rate this recommendation?</div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <button @click="openFeedbackModal(rec.title || 'rec_' + index, 'helpful', 5)" 
+                                                    class="px-3 py-1 rounded text-sm bg-green-100 text-green-700 hover:bg-green-200 transition-colors">
+                                                <i class="fas fa-thumbs-up mr-1"></i>Helpful
+                                            </button>
+                                            <button @click="openFeedbackModal(rec.title || 'rec_' + index, 'too_risky', 2)" 
+                                                    class="px-3 py-1 rounded text-sm bg-red-100 text-red-700 hover:bg-red-200 transition-colors">
+                                                <i class="fas fa-exclamation-triangle mr-1"></i>Too Risky
+                                            </button>
+                                            <button @click="openFeedbackModal(rec.title || 'rec_' + index, 'unclear', 3)" 
+                                                    class="px-3 py-1 rounded text-sm bg-yellow-100 text-yellow-700 hover:bg-yellow-200 transition-colors">
+                                                <i class="fas fa-question-circle mr-1"></i>Unclear
+                                            </button>
+                                            <button @click="openFeedbackModal(rec.title || 'rec_' + index, 'modify', 3)" 
+                                                    class="px-3 py-1 rounded text-sm bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors">
+                                                <i class="fas fa-edit mr-1"></i>Modify
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template x-if="!hasPredictions">
+        <div class="text-center py-16">
+            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-chart-bar text-gray-400 text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">No Predictions Yet</h3>
+            <p class="text-gray-600 mb-4">Enter client information and submit to get AI predictions.</p>
+            <button @click="activeTab = 'input'" 
+                    class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                Go to Input Form
+            </button>
+        </div>
+    </template>
+</div>

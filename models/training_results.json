@@ -1,0 +1,44 @@
+{
+  "risk_tolerance_1_10": {
+    "random_forest_r2": 0.9455799554983334,
+    "random_forest_mae": 0.22968634332398535,
+    "random_forest_rmse": 0.3269092141715806,
+    "gradient_boosting_r2": 0.9510073921812373,
+    "gradient_boosting_mae": 0.21847906605053402,
+    "gradient_boosting_rmse": 0.310179430234159,
+    "neural_network_r2": -19370557550152.11,
+    "neural_network_mae": 3124420.515528092,
+    "neural_network_rmse": 6167636.586922336,
+    "ensemble_r2": -2152284162328.0588,
+    "ensemble_mae": 1041473.5015929036,
+    "ensemble_rmse": 2055878.8575743067
+  },
+  "trust_in_institutions_1_10": {
+    "random_forest_r2": 0.755848262437812,
+    "random_forest_mae": 0.5253920303919906,
+    "random_forest_rmse": 0.6619871427327128,
+    "gradient_boosting_r2": 0.7593393474998246,
+    "gradient_boosting_mae": 0.5167381875837139,
+    "gradient_boosting_rmse": 0.6572372802344333,
+    "neural_network_r2": -4486739014.04937,
+    "neural_network_mae": 54844.0670658892,
+    "neural_network_rmse": 89739.79001065277,
+    "ensemble_r2": -498526899.45408845,
+    "ensemble_mae": 18281.3466278305,
+    "ensemble_rmse": 29913.27363424875
+  },
+  "user_satisfaction_1_5": {
+    "random_forest_r2": 0.4875769764181239,
+    "random_forest_mae": 0.3049463202609652,
+    "random_forest_rmse": 0.39361730212518653,
+    "gradient_boosting_r2": 0.5268745857426197,
+    "gradient_boosting_mae": 0.29272816086616443,
+    "gradient_boosting_rmse": 0.37822305789346283,
+    "neural_network_r2": -13011609545.592003,
+    "neural_network_mae": 38462.05048121839,
+    "neural_network_rmse": 62722.790875732826,
+    "ensemble_r2": -1445735492.791631,
+    "ensemble_mae": 12820.691252341443,
+    "ensemble_rmse": 20907.60491046027
+  }
+}

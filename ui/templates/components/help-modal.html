@@ -1,0 +1,36 @@
+<!-- Help Modal -->
+<div x-show="showHelp" x-transition class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" x-cloak>
+    <div class="bg-white rounded-xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-900">How to Use</h3>
+                <button @click="showHelp = false" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-gray-600">
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">1. Client Profile</h4>
+                    <p>Enter client information using the 10 key parameters. You can also select from pre-configured test profiles to quickly see how the system works.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">2. AI Predictions</h4>
+                    <p>Get AI-powered predictions for risk tolerance, trust in institutions, and user satisfaction with confidence intervals and uncertainty quantification.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">3. Explainability</h4>
+                    <p>Understand <em>why</em> the AI made specific predictions using SHAP and LIME explanations showing feature importance and local explanations.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">4. AI Dialogue</h4>
+                    <p>Chat with the AI assistant to get personalized explanations, ask questions about your predictions, or get financial advice.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">5. Learning System</h4>
+                    <p>The AI learns from your feedback on recommendations to improve future predictions and personalize the experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
